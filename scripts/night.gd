@@ -235,6 +235,8 @@ func _check_end() -> void:
 	elif saved + wrecked >= SHIP_COUNT:
 		game_over = true
 		won = true
+	if game_over:
+		Progress.record_night(saved, won)
 
 
 func is_lit(point: Vector2) -> bool:
@@ -342,7 +344,13 @@ func _draw_hud() -> void:
 			_text_centered("L'aube se lève : %d bateau(x) sauvé(s) !" % saved, 320, 40, Color(1.0, 0.95, 0.6))
 		else:
 			_text_centered("La tempête a gagné cette nuit...", 320, 40, Color(1.0, 0.5, 0.45))
+		var p: Dictionary = Progress.data
+		_text_centered("Record : %d bateau(x) en une nuit     Nuits gagnées : %d / %d     Bateaux sauvés au total : %d"
+			% [p.record, p.nuits_gagnees, p.nuits_jouees, p.bateaux_sauves], 410, 18, Color(0.85, 0.88, 1.0))
 		_text_centered("Clique ou appuie sur R pour rejouer", 370, 22, Color.WHITE)
+		if OS.has_feature("web"):
+			var where := "en ligne, avec ton compte ManiGames" if Progress.logged_in else "dans ce navigateur (bouton Compte en haut à droite pour la garder en ligne)"
+			_text_centered("Progression sauvegardée " + where, 440, 16, Color(0.7, 0.75, 0.9))
 
 
 func _text(text: String, pos: Vector2, size: int, color: Color) -> void:
