@@ -19,6 +19,10 @@ config/description="Prototype de la phase de nuit : guider les bateaux avec le r
 run/main_scene="res://scenes/night.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 
+[autoload]
+
+Progress="*res://scripts/progress.gd"
+
 [display]
 
 window/size/viewport_width=1280
